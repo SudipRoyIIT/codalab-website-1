@@ -1,66 +1,41 @@
 import React from 'react';
-import { Fade } from 'react-slideshow-image';
-import 'react-slideshow-image/dist/styles.css';
+import Slider from "react-slick";
 
-const images = [
-  {
-    url: "https://i.ibb.co/vmRJJH5/Whats-App-Image-2024-07-23-at-17-35-59.jpg ",
-  },
-  {
-    url: "https://i.ibb.co/Bt0mrTs/Whats-App-Image-2024-07-23-at-17-38-47.jpg ",
-  },
-  {
-    url: "https://i.ibb.co/68Gssk3/Whats-App-Image-2024-07-23-at-17-37-32.jpg ",
-  },
-  {
-    url: "https://i.ibb.co/Bt0mrTs/Whats-App-Image-2024-07-23-at-17-38-47.jpg ",
-  },
-  {
-    url: "https://i.ibb.co/DzN0VHC/Whats-App-Image-2024-07-23-at-17-38-47-2.jpg ",
-  },
-];
 
 const Images = () => {
+  const settings = {
+    dots: false,
+    arrows: true,
+    infinite: true,
+    speed: 500,
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    autoplay: true,
+    autoplaySpeed: 4000,
+    pauseOnHover: false,
+    cssEase: "ease-in-out",
+  };
+
+  const slides = [
+    {
+      image: "/assets/LabImage1.jpg"    
+    },
+    {
+      image: "/assets/LabImage2.jpg"     
+    },
+    {
+      image: "/assets/LabImage3.jpg"    
+    }
+  ];
   return (
-    <div className="slide-container">
-      <Fade autoplay duration={3000}>
-        {images.map((image, index) => (
-          <div key={index} className="each-fade">
-            <div className="image-container">
-              <img src={image.url} alt="" loading="lazy" />
-            </div>
-          </div>
-        ))}
-      </Fade>
-      <style>
-        {`
-          .slide-container {
-            width: 67vw;
-            position: relative;
-            padding:1%
-          }
-
-          .each-fade {
-            width: 100%;
-            height: 100%;
-          }
-
-          .image-container {
-            width: 100%;
-            height: 100%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-          }
-
-          .image-container img {
-            width: 65vw;
-            height: 300px;
-            object-fit: fill;
-            border-radius: 2%;P
-          }
-        `}
-      </style>
+    <div className="max-w-[800px] w-100 relative mx-auto py-4">
+      <Slider {...settings} className='labSlider'>
+      {slides.map((slide, index) => (
+        <div key={index} className='relative'>
+          <img src= {slide.image} className = "object-cover w-100 h-[400px]"></img>
+        </div>      
+    ))} 
+    </Slider>
     </div>
   );
 };

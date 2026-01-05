@@ -17,12 +17,12 @@
   }
   
   .navbar-icon {
-    color: orange;
+    color: rgb(153, 0, 255);
     margin-right: 8px;
   }
   
   .navbar-divider {
-    border-top: 1px solid #FCC54C;
+    border-top: 1px solid #fc4c87;
     width: 80%;
     margin-bottom: 10px;
   }
@@ -44,6 +44,6 @@
   }
   
   .navbar-item a:hover {
-    color: orange;
+    color: rgb(0, 255, 166);
   }
   

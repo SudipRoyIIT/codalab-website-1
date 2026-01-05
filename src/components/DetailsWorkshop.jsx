@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from 'react-router-dom';
 
 const DetailsWorkshop = (props) => {
   var {
@@ -34,7 +35,7 @@ const DetailsWorkshop = (props) => {
     <div
       className="conference-entry"
     >
-      <ol start={props.size}>
+      <ul start={props.size}>
         <li>
           {authors && `${authors}, `}
           {`"${title}", `}
@@ -43,19 +44,17 @@ const DetailsWorkshop = (props) => {
           {location && `${location}, `}
           {year && `${year}. `}
           {weblink && (
-            <a
-              href={weblink}
+            <Link
+              to={weblink}
               target="_blank"
-              rel="noopener noreferrer"
-              style={{ color: "blue", textDecoration: "none" }}
             >
               Weblink
-            </a>
+            </Link>
           )}
           {!(ranking === " " || ranking === "") && ` [Ranking: ${ranking}]`}
           {additionalInfo && ` [${additionalInfo}]`}
         </li>
-      </ol>
+      </ul>
     </div>
   );
 };

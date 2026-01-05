@@ -1,9 +1,12 @@
-
-
 import React, { useState, useEffect } from "react";
+import Bannerall from "./Bannerall";
+import Lightbox from "yet-another-react-lightbox";
+import Zoom from "yet-another-react-lightbox/plugins/zoom";
 
 const Gallery = () => {   
   const [data, setData] = useState([]);
+  const [open, setOpen] = useState(false);
+  const [index, setIndex] = useState(0);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -12,7 +15,6 @@ const Gallery = () => {
             import.meta.env.VITE_GALLERY_API_URL
         );
         const data = await response.json();
-        console.log(data);
         setData(data);
       } catch (error) {
         console.error("Error fetching data:", error);
@@ -22,122 +24,45 @@ const Gallery = () => {
     fetchData();
   }, []);
 
+  //Convert API images to lightbox format
+  const slides = data.map(item => ({
+    src: item.urlToImage,
+    title: item.photo_caption
+  }));
+
   return (
-    <div className="gallery-container">
-      <div
-        style={{
-          width: "79%",
-          height: "150px",
-          backgroundColor: "#d9d9d945",
-          margin: "125px -246px 4px 8px",
-          position: "relative",
-          bottom: "65px",
-          left: "-10%",
-        }}
-      ></div>
-       
-      
-      <img
-       src="https://i.ibb.co/bdnRDXW/Memories.jpg"
-        style={{
-          width: "81%",
-          height: "200px",
-          borderRadius: "9px",
-          marginLeft: "13%",
-          bottom: "184px",
-          position: "relative",
-        }}
-        alt="Header background"
-      />
-    
-      <div
-        style={{
-          fontFamily: "Abhaya Libre ExtraBold",
-          fontSize: "2rem",
-          lineHeight: "1.9",
-          bottom: "243px",
-          position: "relative",
-          fontWeight: "bold",
-          right: "-8%",
-          color:"#fff"
-        }}
-      >
-        Memories
-      </div>
-      <div className="card-container">
-        {data.map((item, index) => (
-          <div className="card" key={index}>
-            <div
-              className="card-image"
-              style={{
-                backgroundImage: `url(${item.urlToImage})`,
-                backgroundSize: "cover",
-                backgroundPosition: "center",
-              }}
-            />
-            <div className="card-content">
-              <h3>{item.photo_caption}</h3>
-              {/* <h4>News Description</h4> */}
+    <div className="container"> 
+    <Bannerall title="Gallery" bgImage="/assets/Memories.avif"/> 
+    <div className="max-w-[1200px] mx-auto px-3 py-[50px]" >
+      <div className="gallery-card-container grid grid-cols-3 gap-4">
+        {data.map((item, i) => (
+          <div className="gallery-card cursor-pointer" 
+          key={i} 
+          onClick={() => {
+            setIndex(i);
+            setOpen(true);
+            }}>
+            <div className="gallery-card-image">
+              <img src={item.urlToImage} alt={item.photo_caption} className="w-full h-[350px] object-cover rounded"/>
             </div>
           </div>
         ))}
       </div>
-      <style>{`
-        .gallery-container {
-          max-width: 1200px;
-          margin: 50px auto;
-          padding: 20px;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-        }
-        .memories-header {
-          background-color: #d9d9d945;
-          padding: 20px;
-          text-align: center;
-          font-size: 24px;
-          font-weight: bold;
-          margin-bottom: 20px;
-        }
-        .card-container {
-          display: grid;
-          grid-template-columns: repeat(3, 300px);
-          gap: 20px;
-          margin-left: 12%;
-          margin-top:-16%;  
-        }
-        .card {
-          text-align: center;
-          border-radius: 10px;
-          box-shadow: 0px 0px 32px rgba(0, 0, 0, 0.07);
-          overflow: hidden;
-          background-color: white;
-        }
-        .card-image {
-          height: 150px;
-          background: linear-gradient(to bottom, #ff7563, #b5dff3);
-          margin: 8px;
-          border-radius: 10px;
-        }
-        .card-content {
-          padding: 15px;
-        }
-        .card-content h3 {
-          margin: 10px 0;
-          font-size: 1.2em;
-          color: #333;
-        }
-        @media only screen and (max-width: 768px) {
-          .card-container {
-            grid-template-columns: repeat(2, 300px);
-          }
-        }
-        @media only screen and (max-width: 480px) {
-          .card-container {
-            grid-template-columns: repeat(1, 300px);
-          }
-        }
-      `}</style>
+    </div>
+    <Lightbox
+        open={open}
+        close={() => setOpen(false)}
+        index={index}
+        slides={slides}
+        plugins={[Zoom]}
+        render={{
+          slideFooter: ({ slide }) => (
+            <div className="lightbox-caption text-xs text-white p-2">
+              {slide.title}
+            </div>
+          )
+        }}
+      />
     </div>
   );
 };

@@ -1,44 +1,13 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 export default function NewsItem({ image, title, url, description }) {
   return (
-    <a
-      href={url}
-      target="_blank"
-      rel="noopener noreferrer"
-      style={{
-        textDecoration: "none",
-        color: "inherit",
-        minWidth: "250px",
-        borderRadius: "10px",
-        boxShadow: "0px 0px 32px rgba(0, 0, 0, 0.07)",
-        overflow: "hidden",
-        backgroundColor: "white",
-        flexShrink: "0",
-        display: "block",
-      }}
-    >
-      <img
-        loading="lazy"
-        src={image}
-        alt={title}
-        style={{
-          width: "250px",
-          height: "150px",
-          objectFit: "cover",
-          marginLeft: "10px",
-          margin: "8px",
-          borderRadius: "10px",
-        }}
-      />
-      <div style={{ padding: "15px", width: "260px" }}>
-        <h3 style={{ margin: "10px 0", fontSize: "1.2em", color: "#333" }}>
-          {title}
-        </h3>
-        <h4 style={{ margin: "0", fontSize: "0.9em", color: "#777" }}>
-          {description}
-        </h4>
-      </div>
-    </a>
-  );
+    <div className='flex flex-column p-3 rounded shadow-lg newsItem'>
+      <Link to={url}><img src={image} alt={title} className='w-100 block h-[190px] object-cover'/></Link>
+      <Link to={url}><h6 className='mt-3'>{title}</h6></Link>
+      <p className="description">{description}</p>
+      <Link to={url} className='readMore'><span className='font-bold'>Read More</span></Link>
+    </div>
+  )
 }

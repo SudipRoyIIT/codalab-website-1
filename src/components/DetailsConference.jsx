@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from 'react-router-dom';
 
 const DetailsConference = (props) => {
   const formatAuthors = (authorsArray) => {
@@ -45,7 +46,7 @@ const DetailsConference = (props) => {
       className="conference-entry"
     >
       <div className="publication">
-        <ol start={props.size}>
+        <ul start={props.size}>
           <li>
             {authors && `${authors}, `}
             {title && `"${title}", `}
@@ -55,16 +56,14 @@ const DetailsConference = (props) => {
             {month && `${month}, `}
             {year && `${year}. `}
             {DOI && (
-              <a
-                style={{ color: "blue", textDecoration: "none" }}
-                href={DOI}
+              <Link
+                to={DOI}
                 target="_blank"
-                rel="noopener noreferrer"
-              >{`DOI: ${props.DOI}`}</a>
+              >{`DOI: ${props.DOI}`}</Link>
             )}
             {ranking && ` [${ranking}]`}
           </li>
-        </ol>
+        </ul>
       </div>
     </div>
   );

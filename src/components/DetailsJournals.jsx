@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from 'react-router-dom';
 
 export default function DetailsJournals(props) {
   const publishedOn = props.publishedOn ? new Date(props.publishedOn) : null;
@@ -42,12 +43,12 @@ export default function DetailsJournals(props) {
 
   const doiLink = props.DOI ? `https://doi.org/${props.DOI}` : "#";
   return (
-    <div style={{ marginLeft: "-3%" }}>
+    <div>
       <div className="pcontainer">
         <div className="publication">
           <div className="publication-details">
             <div className="authors">
-              <ol start={props.size}>
+              <ul start={props.size}>
                 <li>
                   {authors && `${authors}, `}
                   {title && `"${title}", `}
@@ -57,14 +58,12 @@ export default function DetailsJournals(props) {
                   {month && `${month}, `}
                   {year && `${year}. `}
                   {DOI && (
-                    <a
-                      style={{ color: "black", textDecoration: "none" }}
-                      href={doiLink}
+                    <Link
+                      to={doiLink}
                       target="_blank"
-                      rel="noopener noreferrer"
                     >
                       {DOI}
-                    </a>
+                    </Link>
                   )}{" "}
                   {"   "}
                   {(IF || SJR) && (
@@ -74,7 +73,7 @@ export default function DetailsJournals(props) {
                   )}{" "}
                   {props.additionalInfo !== "" && props.additionalInfo}
                 </li>
-              </ol>
+              </ul>
             </div>
           </div>
         </div>

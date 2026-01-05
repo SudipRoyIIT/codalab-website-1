@@ -1,24 +1,29 @@
-import React from 'react'
+import React from 'react';
+import EastIcon from '@mui/icons-material/East';
 
 export default function Events({url, description, date}) {
-    const dateStr = date;
-    const date1 = new Date(dateStr);
-    const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    const formattedDate = `${monthNames[date1.getUTCMonth()]} ${date1.getUTCFullYear()}`;
+  const dateObj = new Date(date);
+  const monthNames = [
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+    "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+  ];
+  const monthYear = `${monthNames[dateObj.getUTCMonth()]} ${dateObj.getUTCFullYear()}`;
+  const day = String(dateObj.getUTCDate()).padStart(2, "0");
 
     // console.log(formattedDate); 
 
   return (
-    <a
+    <a 
+    className='event-item p-3 border rounded shadow-md'
     href = {url}
     target="_blank" 
-    style={{ textDecoration: 'none' }}
     >
-    <div className="event">
-        <h4 style={{color:'black'}}>{formattedDate}</h4>
-        <p>{description}</p>
+    <div className="event-info">
+        <h4 className='event-year-month mb-0'>{monthYear}</h4>
+        <span className='event-day'>{day}</span>
+        <p className='event-description mb-0'>{description}</p>
+        <span className='arrow-icon'><EastIcon/></span>
     </div>
-    <hr style={{borderColor:'lightgray'}} />
-    </a>
-  )
+    </a>
+  )
 }

@@ -1,40 +1,25 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import EastIcon from '@mui/icons-material/East';
+
 
 export default function PeopleItem({ id, image, name, subtitle, Area }) {
   return (
-    <Link
-      to={`/student/${id}`}
-      style={{ textDecoration: "none", color: "inherit" }}
-    >
-      <div
-        className="border border-warning my-2 mx-2"
-        style={{ width: "33vw", background: "rgb(239 239 239)" }}
-      >
-        <div className="d-flex flex-column justify-content-center align-items-center">
+    <Link to={`/student/${id}`} className="people-box p-4 block rounded overflow-hidden">
+        <div className="d-flex flex-column align-items-center people-box-inside">
           <img
             loading="lazy"
-            className="rounded-circle border border-warning"
-            style={{ height: "100px", width: "100px", marginTop: "10px" }}
+            className="rounded-circle border mb-3"
+            style={{ height: "140px", width: "140px"}}
             src={image}
             alt="image"
           />
-          <div>
-            <p style={{ marginBottom: "0", textAlign: "center" }}>
-              <b>{name}</b>
-            </p>
-            <p style={{ marginBottom: "0", textAlign: "center" }}>
-              ({subtitle})
-            </p>
+          <div className="info text-center">
+            <p className="name mb-0">{name}</p>
+            <p className="subtitle">{subtitle}</p>
+            <p className="area mb-0"><strong>Area: </strong>{Area}</p>
           </div>
         </div>
-        <div className="d-flex flex-end">
-          <p style={{ marginTop: "20px", marginLeft: "5px" }}>
-            <b>Area: </b>
-            {Area}
-          </p>
-        </div>
-      </div>
     </Link>
   );
 }

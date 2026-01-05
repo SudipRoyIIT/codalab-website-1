@@ -1,7 +1,7 @@
 import React from 'react';
-import './Event.css'; 
 import Events from './Events';
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 const Event = () => {
   const [events, setEvents] = useState([]);
 
@@ -20,16 +20,26 @@ const Event = () => {
 
     fetchData();
 }, []);
+
+const latestEvents = events.slice(0, 6);
   return (
-    <div className="events" style={{marginBottom:'10%'}}>
-      <h2>Events</h2>
-      <hr />
-      {events.map(event => (
+    <div className='events-listing-section py-[50px]'>
+      <h2 className='text-center mb-5'>Latest Events</h2>
+    <div className="events-wrapper grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 ">
+      {latestEvents.map(event => (
         <Events key={event._id} url = {event.url} description = {event.eventDescription} date={event.date}/>
       ))}
-      
+    </div>
+    <div className="view-all-events pt-[50px]">
+        <Link
+          to="/events"
+          className="button-primary"
+        >
+          View All Events
+        </Link>
+      </div>
     </div>
   );
 };
 
-export default Event;
+export default Event;

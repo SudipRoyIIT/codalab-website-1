@@ -1,3 +1,7 @@
+import React from "react";
+import { Link } from 'react-router-dom';
+
+
 const DetailsOfUSandIndianPatents = (props) => {
   const {
     authors,
@@ -25,7 +29,7 @@ const DetailsOfUSandIndianPatents = (props) => {
 
   return (
     <div className="patent-entry">
-      <ol start={props.size}>
+      <ul start={props.size}>
         <li>
           {authors && `${formatAuthors(authors)}, `}
           {title && `"${title}", `}
@@ -37,20 +41,18 @@ const DetailsOfUSandIndianPatents = (props) => {
               day: "numeric",
             })}, `}
           {weblink && (
-            <a
+            <Link
               href={weblink}
               target="_blank"
-              rel="noopener noreferrer"
-              style={{ color: "blue", textDecoration: "none" }}
             >
               Weblink
-            </a>
+            </Link>
           )}
           {application_number &&
             `Patent Application number: ${application_number} `}
           {publisher && ` ${publisher} `}
         </li>
-      </ol>
+      </ul>
     </div>
   );
 };
