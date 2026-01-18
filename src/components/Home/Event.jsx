@@ -34,6 +34,7 @@ const latestEvents = events.slice(0, 6);
         <Link
           to="/events"
           className="button-primary"
+          onClick={() => window.scrollTo(0, 0)}
         >
           View All Events
         </Link>

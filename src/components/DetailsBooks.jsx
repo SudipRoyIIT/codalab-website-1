@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 export default function DetailsBooks(props) {
   const publishingDate = props.publishingDate ? new Date(props.publishingDate): null;
   const year = publishingDate ? publishingDate.getFullYear() : "";
@@ -41,8 +43,8 @@ export default function DetailsBooks(props) {
   const volume = props.volume ? `vol. ${props.volume}` : "";
 
   return (
-    <div style={{ marginLeft: "-3%" }}>
-      <ol start={props.size}>
+    <div>
+      <ul start={props.size}>
         <li>
           {authors && `${authors}, `}
           {title && `"${title}", `}
@@ -54,17 +56,15 @@ export default function DetailsBooks(props) {
           {month && `${month}, `}
           {year && `${year}. `}
           {weblink && (
-            <a
-              style={{ color: "blue", textDecoration: "none" }}
-              href={weblink}
+            <Link
+              to={weblink}
               target="_blank"
-              rel="noopener noreferrer"
             >
               Weblink
-            </a>
+            </Link>
           )}
         </li>
-      </ol>
+      </ul>
     </div>
   );
 }

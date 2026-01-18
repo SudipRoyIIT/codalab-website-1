@@ -20,7 +20,7 @@ const Footer = () => {
 
           {/* Lab Info */}
           <div className="col-span-4 column1">
-           <Link to="/">
+           <Link to="/" onClick={() => window.scrollTo(0, 0)}>
             <div className='flex items-center gap-2 mb-2'>
               <img src={Logo} className='logo-image'/>
               <h4 className='logo-text text-lg font-bold mb-0'>CodaLab <br/>@IITR</h4>
@@ -35,21 +35,22 @@ const Footer = () => {
           {/* Links */}
           <div className="col-span-2 column2">
             <div className= "links flex flex-column gap-3">
-              <Link to="/">Home</Link>
-              <Link to="/people">People</Link>
-              <Link to="/research">Research</Link>
-              <Link to="/publication">Publications</Link>
-              <Link to="/news">News</Link>
+              <Link to="/" onClick={() => window.scrollTo(0, 0)}>Home</Link>
+              <Link to="/people" onClick={() => window.scrollTo(0, 0)}>People</Link>
+              <Link to="/research" onClick={() => window.scrollTo(0, 0)}>Research</Link>
+              <Link to="/publication" onClick={() => window.scrollTo(0, 0)}>Publications</Link>
+              <Link to="/news" onClick={() => window.scrollTo(0, 0)}>News</Link>
             </div>
           </div>
 
           {/* Links */}
           <div className="col-span-2 column3">
             <div className = "links flex flex-column gap-3">
-            <Link to="/achievements">Achievements</Link>
-            <Link to="/gallery">Gallery</Link>
-            <Link to="/contact">Contact</Link>
-            <Link to="/events">Events</Link>
+            <Link to="/SR_Profile" onClick={() => window.scrollTo(0, 0)}>Profile</Link> 
+            <Link to="/achievements" onClick={() => window.scrollTo(0, 0)}>Achievements</Link>
+            <Link to="/gallery" onClick={() => window.scrollTo(0, 0)}>Gallery</Link>
+            <Link to="/contact" onClick={() => window.scrollTo(0, 0)}>Contact</Link>
+            <Link to="/events" onClick={() => window.scrollTo(0, 0)}>Events</Link>
             </div>
           </div>
 

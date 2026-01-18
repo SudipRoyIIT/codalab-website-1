@@ -1,12 +1,9 @@
 import { useLocation } from "react-router-dom";
 import React, { useState } from "react";
-import { Box } from "@mui/material";
-import Profile from "./Profile";
 import Navbar from "./Navbar";
 import Announcements from "./Announcements";
 import News from "./News";
 import Activities from "./Activities";
-import ContactMe from "./ContactMe";
 import SRPublication from "./SRPublication";
 import Project from "./Project";
 import Award from "./Award";
@@ -17,14 +14,12 @@ const Homes = () => {
   const location = useLocation();
   const renderView = () => {
     switch (currentView) {
-      case "Home" || "Announcements":
+      case "Profile" || "Announcements":
         return <Announcements />;
       case "news":
         return <News />;
       case "activities":
         return <Activities />;
-      case "contact":
-        return <ContactMe />;
       case "teaching":
         return <Teaching />;
       case "publications":
@@ -39,22 +34,16 @@ const Homes = () => {
   };
 
   return (
-    <Box sx={{ display: "flex" }}>
-      {location.pathname === "/SR_Profile" && (
-        <Navbar setCurrentView={setCurrentView} />
-      )}
-      <Box
-        sx={{
-          width: "80%",
-          marginLeft: "4%",
-          position: "relative",
-          marginTop: "5%",
-        }}
-      > 
-        <Profile />
-        {renderView()}
-      </Box>
-    </Box>
+    <div className="container">
+      <div className="max-w-[1200px] mx-auto px-3 py-[50px] flex gap-10 items-start profile-main-wrapper">
+        <div className="w-[30%] rounded overflow-hidden sticky top-28">
+          <Navbar setCurrentView={setCurrentView}/>
+        </div>
+        <div className="w-[70%] bg-white px-4 py-3 rounded shadow-md right-col">
+          {renderView()}
+        </div>
+      </div>
+    </div>
   );
 };
 

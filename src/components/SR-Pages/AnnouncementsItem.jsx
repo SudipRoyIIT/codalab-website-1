@@ -1,5 +1,8 @@
 import React from "react";
-import { Box, Typography, Button, Divider } from "@mui/material";
+import { Link } from "react-router-dom";
+import EastIcon from '@mui/icons-material/East';
+
+
 export default function AnnouncementsItem(props) {
   const dateObj = new Date(props.date);
   const weekdays = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
@@ -21,55 +24,12 @@ export default function AnnouncementsItem(props) {
   const day = String(dateObj.getUTCDate()).padStart(2, "0");
   const month = months[dateObj.getUTCMonth()];
   const year = dateObj.getUTCFullYear();
-  const modifyDate = `${dayOfWeek} ${day} ${month} ${year}`;
+  const modifyDate = `${dayOfWeek}, ${day} ${month} ${year}`;
   return (
-    <Box>
-      <Box
-        sx={{
-          display: "flex",
-          position: "relative",
-          right: "-30%",
-          padding: "30px",
-          width: "79%",
-        }}
-      >
-        <Box sx={{ flex: 1 }}>
-          <Typography
-            variant="subtitle2"
-            color="textSecondary"
-            fontSize={20}
-            sx={{ fontFamily: "Abhaya Libre ExtraBold" }}
-          >
-            {modifyDate}
-          </Typography>
-          <Typography
-            variant="body1"
-            color="textPrimary"
-            fontSize={20}
-            sx={{ fontFamily: "Abhaya Libre ExtraBold" }}
-          >
-            <ul style={{ padding: 0, margin: 0 }}>
-              <li>{props.topicOfAnnouncement}</li>
-            </ul>
-          </Typography>
-        </Box>
-        <Button
-          href={props.readMore}
-          variant="contained"
-          color="warning"
-          sx={{ ml: "auto", fontFamily: "Abhaya Libre ExtraBold" }}
-        >
-          Read More
-        </Button>
-      </Box>
-      <Divider
-        sx={{
-          display: "flex",
-          position: "relative",
-          right: "-31%",
-           width: "76%"
-        }}
-      />
-    </Box>
+    <Link to={props.readMore} className="announcementItem p-3 rounded border">
+    <span className='announcement-year mb-0 font-bold mb-2 block'>{modifyDate}</span>
+        <h5 className='announcement-description mb-3'>{props.topicOfAnnouncement}</h5>
+        <span className='readMore font-bold'>Read More</span>
+    </Link>
   );
 }

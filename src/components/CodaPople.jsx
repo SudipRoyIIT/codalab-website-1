@@ -98,7 +98,7 @@ export default function CodaPeople() {
             </button>
           ))}
         </div>
-        <div className="w-full h-[2px] bg-[#83a973] mb-[40px]"></div>
+        <div className="w-full h-[2px] bg-[#83a973] mb-[40px] separator"></div>
         <div className="flex gap-10 items-start student-tabs-wrapper">
 
           {/* ===== LEFT SIDEBAR ===== */}

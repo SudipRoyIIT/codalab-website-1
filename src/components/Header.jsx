@@ -6,6 +6,8 @@ import PersonIcon from '@mui/icons-material/Person';
 import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
 import { useLocation } from "react-router-dom";
+import { NavLink } from 'react-router-dom';
+
 
 const Header = () => {
   const headerRef = useRef(null);
@@ -25,8 +27,7 @@ const Header = () => {
     // run on load
     setTimeout(() => {
       setContainerPaddingTop();
-    }, 500);
-    
+    }, 100);
 
     //run on resize
     window.addEventListener('resize', setContainerPaddingTop);
@@ -75,18 +76,66 @@ const Header = () => {
             </Link>
           </div>
           <div className='navigation-menu-wrapper col-span-8 flex-wrap'>
-            <nav className='flex items-center gap-2 text-base font-normal justify-center flex-wrap max-xl:text-sm font-semibold'>
-              <Link to="/" className=''>Home</Link>
-              <Link to="/people">People</Link>
-              <Link to="/research">Research</Link>
-              <Link to="/publication">Publications</Link>
-              <Link to="/achievements">Achievements</Link>
-              <Link to="/gallery">Gallery</Link>
-              <Link to="/contact">Contact</Link>
+            <nav className="flex items-center gap-2 text-base font-normal justify-center flex-wrap max-xl:text-sm font-semibold">
+                <NavLink
+                  to="/"
+                  onClick={() => window.scrollTo(0, 0)}
+                  className={({ isActive }) => (isActive ? "active" : "")}
+                >
+                  Home
+                </NavLink>
+
+                <NavLink
+                  to="/people"
+                  onClick={() => window.scrollTo(0, 0)}
+                  className={({ isActive }) => (isActive ? "active" : "")}
+                >
+                  People
+                </NavLink>
+
+                <NavLink
+                  to="/research"
+                  onClick={() => window.scrollTo(0, 0)}
+                  className={({ isActive }) => (isActive ? "active" : "")}
+                >
+                  Research
+                </NavLink>
+
+                <NavLink
+                  to="/publication"
+                  onClick={() => window.scrollTo(0, 0)}
+                  className={({ isActive }) => (isActive ? "active" : "")}
+                >
+                  Publications
+                </NavLink>
+
+                <NavLink
+                  to="/achievements"
+                  onClick={() => window.scrollTo(0, 0)}
+                  className={({ isActive }) => (isActive ? "active" : "")}
+                >
+                  Achievements
+                </NavLink>
+
+                <NavLink
+                  to="/gallery"
+                  onClick={() => window.scrollTo(0, 0)}
+                  className={({ isActive }) => (isActive ? "active" : "")}
+                >
+                  Gallery
+                </NavLink>
+
+                <NavLink
+                  to="/contact"
+                  onClick={() => window.scrollTo(0, 0)}
+                  className={({ isActive }) => (isActive ? "active" : "")}
+                >
+                  Contact
+                </NavLink>
             </nav>
           </div>  
           <div className="col-span-2 third-col flex items-center gap-3 justify-end profile-section">
-              <Link to="/"><PersonIcon className='text-[#233039] text-3xl'/></Link>
+              <Link to="http://13.233.23.212/admin/"><PersonIcon className='text-[#233039] text-3xl'/></Link>
               <Link className="profile-logo" to="https://www.iitr.ac.in/" target='_blank'><img src={IITRLogo} className='new-logo w-[70px]'/></Link>
           </div>
           <div className='col-span-2 flex justify-end mobile-menu'>
@@ -96,14 +145,63 @@ const Header = () => {
             {menuOpen && (
             <div className="absolute top-full left-0 w-full bg-white shadow-md">
               <nav className="flex flex-col mobile-nav text-base">
-                <Link to="/" onClick={() => setMenuOpen(false)}>Home</Link>
-                <Link to="/people" onClick={() => setMenuOpen(false)}>People</Link>
-                <Link to="/research" onClick={() => setMenuOpen(false)}>Research</Link>
-                <Link to="/publication" onClick={() => setMenuOpen(false)}>Publications</Link>
-                <Link to="/achievements" onClick={() => setMenuOpen(false)}>Achievements</Link>
-                <Link to="/gallery" onClick={() => setMenuOpen(false)}>Gallery</Link>
-                <Link to="/contact" onClick={() => setMenuOpen(false)}>Contact</Link>
-              </nav>
+                  <NavLink
+                    to="/"
+                    end
+                    onClick={() => setMenuOpen(false)}
+                    className={({ isActive }) => (isActive ? "active" : "")}
+                  >
+                    Home
+                  </NavLink>
+
+                  <NavLink
+                    to="/people"
+                    onClick={() => setMenuOpen(false)}
+                    className={({ isActive }) => (isActive ? "active" : "")}
+                  >
+                    People
+                  </NavLink>
+
+                  <NavLink
+                    to="/research"
+                    onClick={() => setMenuOpen(false)}
+                    className={({ isActive }) => (isActive ? "active" : "")}
+                  >
+                    Research
+                  </NavLink>
+
+                  <NavLink
+                    to="/publication"
+                    onClick={() => setMenuOpen(false)}
+                    className={({ isActive }) => (isActive ? "active" : "")}
+                  >
+                    Publications
+                  </NavLink>
+
+                  <NavLink
+                    to="/achievements"
+                    onClick={() => setMenuOpen(false)}
+                    className={({ isActive }) => (isActive ? "active" : "")}
+                  >
+                    Achievements
+                  </NavLink>
+
+                  <NavLink
+                    to="/gallery"
+                    onClick={() => setMenuOpen(false)}
+                    className={({ isActive }) => (isActive ? "active" : "")}
+                  >
+                    Gallery
+                  </NavLink>
+
+                  <NavLink
+                    to="/contact"
+                    onClick={() => setMenuOpen(false)}
+                    className={({ isActive }) => (isActive ? "active" : "")}
+                  >
+                    Contact
+                  </NavLink>
+                </nav>
             </div>
           )}
           </div>
@@ -113,4 +211,4 @@ const Header = () => {
   )
 }
 
-export default Header
+export default Header
